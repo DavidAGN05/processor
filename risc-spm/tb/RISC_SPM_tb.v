@@ -16,9 +16,9 @@ module RISC_SPM_tb;
   parameter word_size  = 8;
 
   // FSM state codes (must match Control_Unit)
-  localparam S_idle = 4'd0,  S_fet1 = 4'd2,  S_fet2 = 4'd3,  S_dec  = 4'd4,
-       S_ex1  = 4'd5,  S_rd1  = 4'd6,  S_rd2  = 4'd7,  S_wr1  = 4'd8,
-       S_wr2  = 4'd9,  S_br1  = 4'd10, S_br2  = 4'd11, S_halt = 4'd12;
+  localparam S_idle = 4'd0,  S_fet1 = 4'd1,  S_fet2 = 4'd2,  S_dec  = 4'd3,
+       S_ex1  = 4'd4,  S_rd1  = 4'd5,  S_rd2  = 4'd6,  S_wr1  = 4'd7,
+       S_wr2  = 4'd8,  S_br1  = 4'd9,  S_br2  = 4'd10, S_halt = 4'd11;
 
   reg clk;
   reg rst;                             // active low
