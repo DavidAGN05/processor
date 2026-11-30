@@ -130,7 +130,7 @@ module Processing_Unit (
     );
 
     // Instantiate Arithmetic Logic Unit
-    ALU_Unit ALU (
+    ALU ALU (
         .sel(opcode),
         .data_1(Bus_1),
         .data_2(Reg_Y_out),

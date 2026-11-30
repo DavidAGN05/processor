@@ -1,4 +1,4 @@
-module ALU_Unit (
+module ALU (
     input wire [3:0] sel,
     input wire [7:0] data_1,
     input wire [7:0] data_2,
