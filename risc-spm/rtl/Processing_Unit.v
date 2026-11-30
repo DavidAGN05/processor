@@ -1,3 +1,10 @@
+`include "Register_Unit.v"
+`include "D_FF.v"
+`include "Program_Counter.v"
+`include "Mux_5to1.v"
+`include "Mux_3to1.v"
+`include "ALU.v"
+
 module Processing_Unit (
     input wire clk,
     input wire rst,

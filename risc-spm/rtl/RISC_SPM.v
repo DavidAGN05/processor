@@ -1,3 +1,7 @@
+`include "Processing_Unit.v"
+`include "Control_Unit.v"
+`include "Memory_Unit.v"
+
 module RISC_SPM (
     input wire clk,
     input wire rst
