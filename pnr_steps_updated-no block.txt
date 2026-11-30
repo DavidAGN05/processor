@@ -1,0 +1,99 @@
+Tutorial Place and Route Steps CADENCE Innovus
+• This is a step-by-step tutorial to learn how to do Place and Route step of HW3.
+Disclaimer: Ensure there are no spaces in any of your folder names, as some of the tcl scripts do not handle 
+paths with spaces very well.
+If anywhere in steps; you couldnot run genus or innovus commands;
+$source ../../../common/ENVARS
+Steps:
+1. Copy the mmmc file and the synthesis scripts by running the following command.
+1.1 Copy the mmmc file to the common folder in your project
+$ cp /raid/fall2024/ukallak1/CAD_VLSI/hier_test/common/generic.mmmc.tcl .
+1.2 Copy the synthesis script to the scripts folder in the syn folder in your project
+$ cp /raid/fall2024/ukallak1/CAD_VLSI/hier_test/syn/reg_2b/scripts/synthesize.tcl .
+Alternatively, you can copy the entire hier_test folder and swap out the design / testbench files in the fver 
+and source subfolders.
+2. Run synthesis of your design. If you have synthesized the design earlier, run synthesis again.
+In common folder; open common_setup.tcl and add this two lines to it; after the line below: 
+set PDK(qrc_rcbest) "$PDK(path)/gpdk045_v_6_0/qrc/rcbest/qrcTechFile"
+Remove this line:
+set PDK(qrc_rctypical) "$PDK(path)/gpdk045_v_6_0/qrc/typical/qrcTechFile" 
+And insert these two new lines:
+set PDK(qrc_rctypical) "$PDK(path)/gpdk045_v_6_0/qrc/typical/qrcTechFile" 
+set PDK(gds_map) "$PDK(path)/gpdk045_v_6_0/soce/streamOut.map"
+3. Create a folder named PnR in your project and go into it. Create a sub-project folder similar to that in 
+fver and syn folders.
+4. cd into the sub-project folder and create the directories for run and scripts.
+5. If scripts not present, copy the following into the newly created scripts folder by running,
+$ cp /raid/fall2024/ukallak1/CAD_VLSI/hier_test/pnr/reg_2b/scripts/* .
+6. Change directory into the run folder and launch the innovus tool by running,
+$ innovus -stylus
+7. The innovus window will show
+8. Open pnr_block.tcl script file; it consists of several script files that perform every step of place and 
+route flow.
+9. Make sure you are in the “run” subdirectory. Begin running each line in sequence by copy-pasting 
+each source statement into the terminal. Do not run the suspend lines.
+10. First you will run the
+01_init_design.tcl
+It should look like this after running it.
+11. Run
+followed by
+These two execute very quickly.
+01a_pdk_attributes.tcl
+01b_common_settings.tcl.
+12. Next is the floor plan step. You can copy-paste the multi-line if-else statement in one go.
+Contents of 02_floor_plan.tcl:
+After running 02_floor_plan.tcl:
+13. Place (03_place_design.tcl) is next.
+14. Next, run 04_cts.tcl for CTS (clock tree synthesis).
+15. Next step is post-CTS (05_postcts.tcl).
+16. Next step is the route (06_route.tcl)
+17. The final step is Post Route (07_postroute.tcl)
+18. Before exiting, export with 08_export_results.tcl.
+You can alternatively; use the file below to run all the commands for you:
+source ../scripts/01_init_design.tcl
+source ../scripts/01a_pdk_attributes.tcl
+source ../scripts/01b_common_settings.tcl 
+if {[file exists ./results/$DESIGN.fp]} {
+read_floorplan ./results/$DESIGN.fp
+} else {
+source ../scripts/02_floorplan.tcl
+}
+source ../scripts/03_place_design.tcl
+puts "Paused. Press Enter to continue to CTS..." 
+gets stdin
+source ../scripts/04_cts.tcl
+puts "Paused. Press Enter to continue to post-CTS..." 
+gets stdin
+source ../scripts/05_postcts.tcl
+puts "Paused. Press Enter to continue to routing..." 
+gets stdin
+source ../scripts/06_route.tcl
+puts "Paused. Press Enter to continue to post-routing..." 
+gets stdin
+source ../scripts/07_postroute.tcl
+source ../scripts/08_export_results.tcl
+puts "Commands flow execution completed!"
+You can run the file above using the command below (if you name the file as commands.tcl):
+$ innovus –stylus
+Then enter the command below:
+$ source commands.tcl
+If you are sure that you would not get any error running the commands above; you can remove puts and 
+gets lines from commands.tcl file. Otherwise, it's better to keep them so if you get an error; you know 
+what step is causing the error.
+Post Place-and-Route Simulation
+If you followed the steps so far, you should have a <your_top_module>.sta.v file in
+run/results/<your_top_module>.PNR folder. We will use this file in the testbench.
+1. Going back to the top level for your project folder, copy the fver_ps folder (folder you made for post 
+synthesis simulation) and name it something like fver_ppnr. Cd to it.
+2. In <your_top_module>/scripts folder, edit xrun.f file by replacing the path to your post-synthesis
+netlist with the post place-and-route netlist <your_top_module>.sta.v.
+For example, change the top line shown in the picture below
+To this:
+3. Check that you have the timescale option in your start_sim.sh script in the run subfolder (it should be 
+there already from your post-synthesis step).
+4. In the run subfolder, delete waves.shm and xcelium.d directories to make sure the simulation is starting 
+from scratch using the place-and-route netlist and not anything saved from your post-synthesis simulation.
+5. Run simulation using Xcelium as usual. Confirm that you get the same results as fver_ps.
+• End of the tutorial
+Report files
+Results v files
