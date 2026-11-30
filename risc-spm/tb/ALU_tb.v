@@ -31,7 +31,7 @@ module ALU_tb;
 
   initial begin
     $dumpfile("dump.vcd");
-    $dumpvars(0, ALU_Unit_tb);
+    $dumpvars(0, ALU_tb);
     errors = 0;
 
     //     name                  sel      d1     d2     out    z
@@ -50,8 +50,8 @@ module ALU_tb;
     check("HALT opcode",         4'b1111, 8'h12, 8'h34, 8'h00, 1'b1);
 
     $display("");
-    if (errors == 0) $display("ALU_Unit_tb: ALL TESTS PASSED");
-    else             $display("ALU_Unit_tb: %0d TEST(S) FAILED", errors);
+    if (errors == 0) $display("ALU_tb: ALL TESTS PASSED");
+    else             $display("ALU_tb: %0d TEST(S) FAILED", errors);
     $finish;
   end
 
