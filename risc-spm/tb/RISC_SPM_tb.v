@@ -26,19 +26,13 @@ module RISC_SPM_tb;
   integer errors;
   integer cycles;
 
-  // ------------------------------------------------------------------
   // Device under test
-  // ------------------------------------------------------------------
   RISC_SPM dut (.clk(clk), .rst(rst));
 
-  // ------------------------------------------------------------------
   // Clock
-  // ------------------------------------------------------------------
   always #5 clk = ~clk;
 
-  // ------------------------------------------------------------------
   // Probes: processor / controller
-  // ------------------------------------------------------------------
   wire [word_size-1:0] PC       = dut.M0_Processor.PC_count;
   wire [word_size-1:0] IR       = dut.M0_Processor.instruction;
   wire [word_size-1:0] ALU_out  = dut.M0_Processor.ALU_out;
@@ -74,9 +68,7 @@ module RISC_SPM_tb;
     endcase
   end
 
-  // ------------------------------------------------------------------
   // Probes: memory words
-  // ------------------------------------------------------------------
   wire [word_size-1:0] word0,   word1,   word2,   word3,   word4,   word5,   word6;
   wire [word_size-1:0] word7,   word8,   word9,   word10,  word11,  word12,  word13;
   wire [word_size-1:0] word14,  word15,  word20;
@@ -117,10 +109,8 @@ module RISC_SPM_tb;
   assign word140 = dut.M2_Memory.mem[140];
   assign word255 = dut.M2_Memory.mem[255];
 
-  // ------------------------------------------------------------------
   // Instruction trace: printed once per instruction, in the decode state
   // (IR is loaded, PC already points past the opcode byte)
-  // ------------------------------------------------------------------
   function [8*4:1] mnemonic;
     input [3:0] opcode;
     begin
@@ -147,9 +137,7 @@ module RISC_SPM_tb;
           R0, R1, R2, R3, Zflag);
   end
 
-  // ------------------------------------------------------------------
   // Tasks
-  // ------------------------------------------------------------------
   task flush_memory;
     begin
       for (k = 0; k <= 255; k = k + 1)
@@ -205,12 +193,10 @@ module RISC_SPM_tb;
     end
   endtask
 
-  // ------------------------------------------------------------------
-  // Program 1 (textbook)
+  // Program 1 5*2 Loop
   //   R2 <- 2, R3 <- 0, R1 <- 6 (loop count), R0 <- 1 (decrement)
   //   loop: R1 <- R1 - R0 ; if Z goto HALT ; R3 <- R3 + R2 ; goto loop
   //   result: R1 = 0, R3 = 5 * 2 = 10
-  // ------------------------------------------------------------------
   task load_program_1;
     begin
       //                            opcode_src_dest
@@ -244,7 +230,6 @@ module RISC_SPM_tb;
     end
   endtask
 
-  // ------------------------------------------------------------------
   // Program 2: AND, NOT, WR, NOT->zero flag, BRZ taken
   //   R0 <- CA, R1 <- A6
   //   R1 <- R1 & R0 = 82 ; R2 <- ~R1 = 7D
@@ -252,7 +237,6 @@ module RISC_SPM_tb;
   //   R3 <- FF ; R3 <- ~R3 = 00 (Z = 1) ; BRZ -> mem[133] = 20 -> HALT
   //   address 15 holds a HALT on the wrong (not taken) path, so the final
   //   PC tells which path was taken: 21 = correct, 16 = wrong
-  // ------------------------------------------------------------------
   task load_program_2;
     begin
       dut.M2_Memory.mem[0]   = 8'b0101_00_00;  // RD  mem[128] -> R0
@@ -281,9 +265,7 @@ module RISC_SPM_tb;
     end
   endtask
 
-  // ------------------------------------------------------------------
   // Main sequence
-  // ------------------------------------------------------------------
   initial begin
     $dumpfile("dump.vcd");
     $dumpvars(0, RISC_SPM_tb);
@@ -292,8 +274,8 @@ module RISC_SPM_tb;
     rst = 0;
     errors = 0;
 
-    // ---------------- Program 1 ----------------
-    $display("\n===== Program 1: textbook loop (NOP RD SUB ADD BR BRZ HALT) =====");
+    //  Program 1 
+    $display("\nProgram 1: (NOP RD SUB ADD BR BRZ HALT)");
     start_reset;
     load_program_1;
     release_reset;
@@ -309,8 +291,8 @@ module RISC_SPM_tb;
     check8("mem[128]", word128, 8'd6);     // data must be unchanged
     check8("mem[131]", word131, 8'd0);
 
-    // ---------------- Program 2 ----------------
-    $display("\n===== Program 2: AND NOT WR BRZ(taken) =====");
+    //  Program 2 
+    $display("\nProgram 2: AND NOT WR BRZ(taken) ");
     start_reset;
     load_program_2;
     release_reset;
@@ -326,20 +308,13 @@ module RISC_SPM_tb;
     check8("PC",       PC,      8'd21);    // HALT at 20 (taken path)
     check8("Zflag",    {7'b0, Zflag}, 8'd1);
 
-    // ---------------- Summary ----------------
+    //  Summary 
     $display("\n==========================================");
     if (errors == 0)
       $display("  ALL TESTS PASSED");
     else
       $display("  %0d TEST(S) FAILED", errors);
     $display("==========================================\n");
-    $finish;
-  end
-
-  // Safety timeout
-  initial begin
-    #100000;
-    $display("TIMEOUT: simulation did not finish");
     $finish;
   end
 
