@@ -3,8 +3,14 @@
 `include "Memory_Unit.v"
 
 module RISC_SPM (
-    input wire clk,
-    input wire rst
+    input  wire       clk,
+    input  wire       rst,
+    output wire [7:0] address,   // memory address
+    output wire [7:0] Bus_1,     // data bus (written to memory)
+    output wire [7:0] mem_word,  // data read from memory
+    output wire       write,       // memory write enable
+    output wire       zero,        // ALU zero flag
+    output wire [7:0] instruction  // instruction register (IR)
 );
     // Control signals
     wire Load_R0;
@@ -19,14 +25,6 @@ module RISC_SPM (
     wire Load_Reg_Y;
     wire Load_Reg_Z;
     wire [1:0] Sel_Bus_2_Mux;
-    wire write;
-
-    // Data signals
-    wire [7:0] instruction;
-    wire zero;
-    wire [7:0] Bus_1;
-    wire [7:0] mem_word;
-    wire [7:0] address;
 
     // Instantiate Processor
     Processing_Unit M0_Processor (

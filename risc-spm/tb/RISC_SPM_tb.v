@@ -193,40 +193,39 @@ module RISC_SPM_tb;
     end
   endtask
 
-  // Program 1 5*2 Loop
+  // Program 1: 5*2 Loop
   //   R2 <- 2, R3 <- 0, R1 <- 6 (loop count), R0 <- 1 (decrement)
   //   loop: R1 <- R1 - R0 ; if Z goto HALT ; R3 <- R3 + R2 ; goto loop
   //   result: R1 = 0, R3 = 5 * 2 = 10
   task load_program_1;
     begin
       //                            opcode_src_dest
-      dut.M2_Memory.mem[0]   = 8'b0000_00_00;  // NOP
-      dut.M2_Memory.mem[1]   = 8'b0101_00_10;  // RD  mem[130] -> R2
-      dut.M2_Memory.mem[2]   = 130;
-      dut.M2_Memory.mem[3]   = 8'b0101_00_11;  // RD  mem[131] -> R3
-      dut.M2_Memory.mem[4]   = 131;
-      dut.M2_Memory.mem[5]   = 8'b0101_00_01;  // RD  mem[128] -> R1
-      dut.M2_Memory.mem[6]   = 128;
-      dut.M2_Memory.mem[7]   = 8'b0101_00_00;  // RD  mem[129] -> R0
-      dut.M2_Memory.mem[8]   = 129;
+      dut.M2_Memory.mem[0]   = 8'b0000_00_00;  //         NOP
+      dut.M2_Memory.mem[1]   = 8'b0101_00_10;  //         RD  [STEP] -> R2
+      dut.M2_Memory.mem[2]   = 130;            //             STEP
+      dut.M2_Memory.mem[3]   = 8'b0101_00_11;  //         RD  [ACC] -> R3
+      dut.M2_Memory.mem[4]   = 131;            //             ACC
+      dut.M2_Memory.mem[5]   = 8'b0101_00_01;  //         RD  [COUNT] -> R1
+      dut.M2_Memory.mem[6]   = 128;            //             COUNT
+      dut.M2_Memory.mem[7]   = 8'b0101_00_00;  //         RD  [DEC] -> R0
+      dut.M2_Memory.mem[8]   = 129;            //             DEC
 
-      dut.M2_Memory.mem[9]   = 8'b0010_00_01;  // SUB R1 <- R1 - R0
+      dut.M2_Memory.mem[9]   = 8'b0010_00_01;  // LOOP:   SUB R1 <- R1 - R0
+      dut.M2_Memory.mem[10]  = 8'b1000_00_00;  //         BRZ [P_DONE]
+      dut.M2_Memory.mem[11]  = 134;            //             P_DONE (holds the BRZ target)
 
-      dut.M2_Memory.mem[10]  = 8'b1000_00_00;  // BRZ
-      dut.M2_Memory.mem[11]  = 134;            //     address holding the BRZ target
-
-      dut.M2_Memory.mem[12]  = 8'b0001_10_11;  // ADD R3 <- R3 + R2
-      dut.M2_Memory.mem[13]  = 8'b0111_00_11;  // BR
-      dut.M2_Memory.mem[14]  = 140;            //     address holding the BR target
+      dut.M2_Memory.mem[12]  = 8'b0001_10_11;  //         ADD R3 <- R3 + R2
+      dut.M2_Memory.mem[13]  = 8'b0111_00_11;  //         BR  [P_LOOP]
+      dut.M2_Memory.mem[14]  = 140;            //             P_LOOP (holds the BR target)
 
       // Data
-      dut.M2_Memory.mem[128] = 6;              // loop count
-      dut.M2_Memory.mem[129] = 1;              // decrement
-      dut.M2_Memory.mem[130] = 2;              // value added each loop
-      dut.M2_Memory.mem[131] = 0;              // accumulator start
-      dut.M2_Memory.mem[134] = 139;            // BRZ target
-      dut.M2_Memory.mem[139] = 8'b1111_00_00;  // HALT
-      dut.M2_Memory.mem[140] = 9;              // BR target: recycle to SUB
+      dut.M2_Memory.mem[128] = 6;              // COUNT:  loop count
+      dut.M2_Memory.mem[129] = 1;              // DEC:    decrement
+      dut.M2_Memory.mem[130] = 2;              // STEP:   value added each loop
+      dut.M2_Memory.mem[131] = 0;              // ACC:    accumulator start
+      dut.M2_Memory.mem[134] = 139;            // P_DONE: BRZ target -> DONE
+      dut.M2_Memory.mem[139] = 8'b1111_00_00;  // DONE:   HALT
+      dut.M2_Memory.mem[140] = 9;              // P_LOOP: BR target -> LOOP
     end
   endtask
 
@@ -239,29 +238,31 @@ module RISC_SPM_tb;
   //   PC tells which path was taken: 21 = correct, 16 = wrong
   task load_program_2;
     begin
-      dut.M2_Memory.mem[0]   = 8'b0101_00_00;  // RD  mem[128] -> R0
-      dut.M2_Memory.mem[1]   = 128;
-      dut.M2_Memory.mem[2]   = 8'b0101_00_01;  // RD  mem[129] -> R1
-      dut.M2_Memory.mem[3]   = 129;
-      dut.M2_Memory.mem[4]   = 8'b0011_00_01;  // AND R1 <- R1 & R0
-      dut.M2_Memory.mem[5]   = 8'b0100_01_10;  // NOT R2 <- ~R1
-      dut.M2_Memory.mem[6]   = 8'b0110_10_00;  // WR  R2 -> mem[130]
-      dut.M2_Memory.mem[7]   = 130;
-      dut.M2_Memory.mem[8]   = 8'b0110_01_00;  // WR  R1 -> mem[131]
-      dut.M2_Memory.mem[9]   = 131;
-      dut.M2_Memory.mem[10]  = 8'b0101_00_11;  // RD  mem[132] -> R3
-      dut.M2_Memory.mem[11]  = 132;
-      dut.M2_Memory.mem[12]  = 8'b0100_11_11;  // NOT R3 <- ~R3 (= 0, sets Z)
-      dut.M2_Memory.mem[13]  = 8'b1000_00_00;  // BRZ
-      dut.M2_Memory.mem[14]  = 133;            //     address holding the BRZ target
-      dut.M2_Memory.mem[15]  = 8'b1111_00_00;  // HALT (wrong path)
-      dut.M2_Memory.mem[20]  = 8'b1111_00_00;  // HALT (correct path)
+      dut.M2_Memory.mem[0]   = 8'b0101_00_00;  //         RD  [A] -> R0
+      dut.M2_Memory.mem[1]   = 128;            //             A
+      dut.M2_Memory.mem[2]   = 8'b0101_00_01;  //         RD  [B] -> R1
+      dut.M2_Memory.mem[3]   = 129;            //             B
+      dut.M2_Memory.mem[4]   = 8'b0011_00_01;  //         AND R1 <- R1 & R0
+      dut.M2_Memory.mem[5]   = 8'b0100_01_10;  //         NOT R2 <- ~R1
+      dut.M2_Memory.mem[6]   = 8'b0110_10_00;  //         WR  R2 -> [OUT1]
+      dut.M2_Memory.mem[7]   = 130;            //             OUT1
+      dut.M2_Memory.mem[8]   = 8'b0110_01_00;  //         WR  R1 -> [OUT2]
+      dut.M2_Memory.mem[9]   = 131;            //             OUT2
+      dut.M2_Memory.mem[10]  = 8'b0101_00_11;  //         RD  [ALL1] -> R3
+      dut.M2_Memory.mem[11]  = 132;            //             ALL1
+      dut.M2_Memory.mem[12]  = 8'b0100_11_11;  //         NOT R3 <- ~R3 (= 0, sets Z)
+      dut.M2_Memory.mem[13]  = 8'b1000_00_00;  //         BRZ [P_DONE]
+      dut.M2_Memory.mem[14]  = 133;            //             P_DONE (holds the BRZ target)
+      dut.M2_Memory.mem[15]  = 8'b1111_00_00;  //         HALT (wrong path)
+      dut.M2_Memory.mem[20]  = 8'b1111_00_00;  // DONE:   HALT (correct path)
 
       // Data
-      dut.M2_Memory.mem[128] = 8'hCA;
-      dut.M2_Memory.mem[129] = 8'hA6;
-      dut.M2_Memory.mem[132] = 8'hFF;
-      dut.M2_Memory.mem[133] = 20;             // BRZ target
+      dut.M2_Memory.mem[128] = 8'hCA;          // A:      first operand
+      dut.M2_Memory.mem[129] = 8'hA6;          // B:      second operand
+                                               // OUT1:   mem[130] <- R2 (7D)
+                                               // OUT2:   mem[131] <- R1 (82)
+      dut.M2_Memory.mem[132] = 8'hFF;          // ALL1:   all ones
+      dut.M2_Memory.mem[133] = 20;             // P_DONE: BRZ target -> DONE
     end
   endtask
 
