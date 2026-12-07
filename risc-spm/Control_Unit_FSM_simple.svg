@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="960" viewBox="0 0 1500 960">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="1500" height="960" fill="#fff"/>
+<rect x="632.0" y="20" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="750" y="45" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_idle</text>
+<text x="750" y="70" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">reset state</text>
+<text x="750" y="92" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">—</text>
+<rect x="632.0" y="145" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="750" y="170" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_fet1</text>
+<text x="750" y="195" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">Add_R ← PC</text>
+<text x="750" y="217" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">Load_Add_Reg</text>
+<rect x="632.0" y="270" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="750" y="295" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_fet2</text>
+<text x="750" y="320" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">IR ← mem, PC ← PC + 1</text>
+<text x="750" y="342" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">Load_IR, Inc_PC</text>
+<rect x="632.0" y="395" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="750" y="420" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_dec</text>
+<text x="750" y="445" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">decode IR</text>
+<text x="750" y="467" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">outputs on arrows</text>
+<path d="M750,104 L750,144" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M750,229 L750,269" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M750,354 L750,394" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="884.0" y="67.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-style="italic">← rst = 0 from any state</text>
+<path d="M750,479 L750,520" fill="none" stroke="#000" stroke-width="1.8"/>
+<path d="M250,520 L1330,520" fill="none" stroke="#000" stroke-width="1.8"/>
+<rect x="132.0" y="620" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="250" y="645" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_ex1</text>
+<text x="250" y="670" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">dest ← dest op Reg_Y</text>
+<text x="250" y="692" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">Load_dest, Load_Reg_Z</text>
+<rect x="402.0" y="620" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="520" y="645" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_rd1</text>
+<text x="520" y="670" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">Add_R ← mem, PC + 1</text>
+<text x="520" y="692" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">Load_Add_Reg, Inc_PC</text>
+<rect x="672.0" y="620" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="790" y="645" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_wr1</text>
+<text x="790" y="670" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">Add_R ← mem, PC + 1</text>
+<text x="790" y="692" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">Load_Add_Reg, Inc_PC</text>
+<rect x="942.0" y="620" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1060" y="645" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_br1</text>
+<text x="1060" y="670" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">Add_R ← mem</text>
+<text x="1060" y="692" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">Load_Add_Reg</text>
+<rect x="1212.0" y="620" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1330" y="645" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_halt</text>
+<text x="1330" y="670" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">stop</text>
+<text x="1330" y="692" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">—</text>
+<rect x="402.0" y="760" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="520" y="785" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_rd2</text>
+<text x="520" y="810" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">dest ← mem</text>
+<text x="520" y="832" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">Load_dest</text>
+<rect x="672.0" y="760" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="790" y="785" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_wr2</text>
+<text x="790" y="810" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">mem ← src</text>
+<text x="790" y="832" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">write</text>
+<rect x="942.0" y="760" width="236" height="84" rx="12" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1060" y="785" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#000000" text-anchor="middle">S_br2</text>
+<text x="1060" y="810" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#000000" text-anchor="middle">PC ← mem</text>
+<text x="1060" y="832" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">Load_PC</text>
+<path d="M250,520 L250,619" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M520,520 L520,619" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M790,520 L790,619" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M1060,520 L1060,619" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M1330,520 L1330,619" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="258" y="556" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" font-style="normal" fill="#000000" text-anchor="start">ADD, SUB, AND</text>
+<text x="258" y="575" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="start">/ Load_Reg_Y</text>
+<text x="528" y="556" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" font-style="normal" fill="#000000" text-anchor="start">RD</text>
+<text x="528" y="575" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="start">/ Load_Add_Reg</text>
+<text x="798" y="556" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" font-style="normal" fill="#000000" text-anchor="start">WR</text>
+<text x="798" y="575" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="start">/ Load_Add_Reg</text>
+<text x="1068" y="556" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" font-style="normal" fill="#000000" text-anchor="start">BR, BRZ &amp; Z</text>
+<text x="1068" y="575" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="start">/ Load_Add_Reg</text>
+<text x="1338" y="556" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" font-style="normal" fill="#000000" text-anchor="start">HALT, unused</text>
+<text x="1338" y="575" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="start">/ —</text>
+<path d="M520,704 L520,759" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M790,704 L790,759" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M1060,704 L1060,759" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M1448.0,648.0 C1510.0,607.0 1510.0,717.0 1449.0,676.0" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M250,704 L250,905" fill="none" stroke="#000" stroke-width="1.8"/>
+<path d="M520,844 L520,905" fill="none" stroke="#000" stroke-width="1.8"/>
+<path d="M790,844 L790,905" fill="none" stroke="#000" stroke-width="1.8"/>
+<path d="M1060,844 L1060,905" fill="none" stroke="#000" stroke-width="1.8"/>
+<path d="M250,905 L1475,905 L1475,187.0 L869.0,187.0" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="862.5" y="931" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="middle">return to S_fet1</text>
+<path d="M632.0,437.0 L40,437.0 L40,187.0 L631.0,187.0" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="54" y="228" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" font-style="normal" fill="#000000" text-anchor="start">NOP</text>
+<text x="54" y="247" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="start">/ —</text>
+<text x="54" y="292" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" font-style="normal" fill="#000000" text-anchor="start">NOT</text>
+<text x="54" y="311" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="start">/ Load_dest, Load_Reg_Z</text>
+<text x="54" y="356" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" font-style="normal" fill="#000000" text-anchor="start">BRZ &amp; !Z</text>
+<text x="54" y="375" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#000000" text-anchor="start">/ Inc_PC</text>
+</svg>

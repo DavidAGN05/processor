@@ -1,5 +1,7 @@
 // RISC_SPM_tb : top-level testbench for the RISC SPM
 //   - supplies clock and active-low reset
+//   - connects the top-level outputs (address, Bus_1, mem_word, write, zero,
+//     instruction)
 //   - flushes memory, loads a stored program, runs it until S_halt
 //   - probes PC, IR, ALU_out, R0-R3, Reg_Y, Zflag, buses, FSM state and
 //     individual memory words (memory arrays are not dumped to VCD, so the
@@ -26,26 +28,34 @@ module RISC_SPM_tb;
   integer errors;
   integer cycles;
 
+  // DUT outputs
+  wire [word_size-1:0] address;        // memory address
+  wire [word_size-1:0] Bus_1;          // data bus (written to memory)
+  wire [word_size-1:0] mem_word;       // data read from memory
+  wire                 write;          // memory write enable
+  wire                 zero;           // ALU zero flag
+  wire [word_size-1:0] instruction;    // instruction register (IR)
+
   // Device under test
-  RISC_SPM dut (.clk(clk), .rst(rst));
+  RISC_SPM dut (.clk(clk), .rst(rst), .address(address), .Bus_1(Bus_1), .mem_word(mem_word), .write(write), .zero(zero), .instruction(instruction));
 
   // Clock
   always #5 clk = ~clk;
 
-  // Probes: processor / controller
+  // Probes: taken from the DUT output ports
+  wire [word_size-1:0] IR       = instruction;
+  wire                 Zflag    = zero;
+  wire [word_size-1:0] Add_R    = address;
+
+  // Probes: internal signals (not on the ports)
   wire [word_size-1:0] PC       = dut.M0_Processor.PC_count;
-  wire [word_size-1:0] IR       = dut.M0_Processor.instruction;
   wire [word_size-1:0] ALU_out  = dut.M0_Processor.ALU_out;
   wire [word_size-1:0] R0       = dut.M0_Processor.R0_out;
   wire [word_size-1:0] R1       = dut.M0_Processor.R1_out;
   wire [word_size-1:0] R2       = dut.M0_Processor.R2_out;
   wire [word_size-1:0] R3       = dut.M0_Processor.R3_out;
   wire [word_size-1:0] Reg_Y    = dut.M0_Processor.Reg_Y_out;
-  wire                 Zflag    = dut.M0_Processor.Zflag;
-  wire [word_size-1:0] Bus_1    = dut.M0_Processor.Bus_1;
   wire [word_size-1:0] Bus_2    = dut.M0_Processor.Bus_2;
-  wire [word_size-1:0] Add_R    = dut.address;
-  wire [word_size-1:0] mem_word = dut.mem_word;
   wire [3:0]           state    = dut.M1_Controller.state;
 
   // State name as ASCII (set the waveform radix to ASCII to read it)
